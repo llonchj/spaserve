@@ -4,6 +4,11 @@ FROM rust:1-alpine AS builder
 RUN apk add --no-cache build-base cmake perl ca-certificates
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
+# Build dependencies in their own cached layer so source-only changes reuse them.
+RUN mkdir src \
+    && echo 'fn main() {}' > src/main.rs \
+    && cargo build --release --locked \
+    && rm -rf src
 COPY src ./src
 RUN cargo build --release --locked
 
