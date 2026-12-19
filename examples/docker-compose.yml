@@ -1,0 +1,23 @@
+services:
+  frontend:
+    # Builds the same image name that is published to GHCR, so this works
+    # locally before a release exists and matches the published image later.
+    image: ghcr.io/llonchj/spaserve:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      SPASERVE_ROOT: /srv
+      SPASERVE_ADDR: 0.0.0.0:8080
+      SPASERVE_ADMIN_ADDR: 0.0.0.0:9090
+      API_URL: "${PUBLIC_API_URL:-/api}"
+      # Optional: enable OpenTelemetry by pointing at your collector.
+      # OTEL_SERVICE_NAME: frontend
+      # OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    volumes:
+      # Serve the bundled example SPA; point this at your own build output.
+      - ./public:/srv:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+      # Loopback only, so the example page's /live and /metrics links work locally.
+      - "127.0.0.1:9090:9090"

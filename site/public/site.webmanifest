@@ -1,0 +1,16 @@
+{
+  "name": "spaserve",
+  "short_name": "spaserve",
+  "description": "A tiny, fast alternative to nginx or Caddy for serving single-page applications.",
+  "start_url": "/spaserve/",
+  "display": "standalone",
+  "background_color": "#050810",
+  "theme_color": "#22d3ee",
+  "icons": [
+    {
+      "src": "/spaserve/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

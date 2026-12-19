@@ -1,0 +1,24 @@
+name: Documentation issue
+description: Report a typo, unclear explanation, or missing topic on the website or README.
+title: "docs: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      description: Link to the page or name the file/README section.
+      placeholder: https://llonchj.github.io/spaserve/configuration/
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong or missing?
+      description: Describe what is confusing, incorrect, or absent.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: Optional wording or example you would like to see.

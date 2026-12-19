@@ -1,0 +1,62 @@
+---
+const { data } = Astro.locals.starlightRoute.entry;
+const { title, tagline, actions = [] } = data.hero || {};
+const heading = title ?? Astro.locals.starlightRoute.siteTitle;
+---
+
+<section class="hero-stage">
+	<div class="hero-aurora" aria-hidden="true">
+		<span class="orb orb-a"></span>
+		<span class="orb orb-b"></span>
+		<span class="orb orb-c"></span>
+	</div>
+
+	<div class="hero-grid">
+		<div class="hero-copy">
+			<p class="hero-eyebrow">
+				<span class="hero-pulse" aria-hidden="true"></span>
+				A small, fast server for single-page apps
+			</p>
+			<h1 id="_top" data-page-title set:html={heading} />
+			{tagline && <div class="tagline" set:html={tagline} />}
+			{actions.length > 0 && (
+				<div class="hero-actions">
+					{actions.map(({ link, text, variant }) => (
+						<a
+							class:list={[
+								'hero-btn',
+								variant === 'minimal' ? 'hero-btn-ghost' : 'hero-btn-primary',
+							]}
+							href={link}
+						>
+							{text}
+							{variant !== 'minimal' && <span aria-hidden="true">→</span>}
+						</a>
+					))}
+				</div>
+			)}
+		</div>
+
+		<div class="hero-visual" aria-hidden="true">
+			<div class="terminal">
+				<div class="terminal-bar">
+					<span class="tdot tdot-red"></span>
+					<span class="tdot tdot-yellow"></span>
+					<span class="tdot tdot-green"></span>
+					<span class="terminal-title">spaserve</span>
+				</div>
+				<pre class="terminal-body"><code><span class="t-prompt">$</span> docker run -p 8080:8080 ghcr.io/llonchj/spaserve
+<span class="t-ok">●</span> ready on :8080 <span class="t-dim">· memory cache on</span>
+
+<span class="t-prompt">$</span> curl -I -H 'Accept-Encoding: br' localhost:8080/app.js
+<span class="t-key">HTTP/1.1</span> 200 OK
+<span class="t-key">content-encoding:</span> br
+<span class="t-key">content-length:</span> 42
+<span class="t-key">vary:</span> Accept-Encoding
+<span class="t-key">trace-id:</span> 4bf92f3577b34da6
+
+<span class="t-ok">●</span> cached <span class="t-dim">· compressed once · zero disk reads</span><span class="t-caret">▊</span></code></pre>
+			</div>
+		</div>
+	</div>
+</section>

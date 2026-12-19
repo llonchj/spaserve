@@ -1,0 +1,137 @@
+---
+title: Fast, tiny server for single-page apps
+description: "A tiny, fast dedicated server for single-page applications that fits behind nginx, Caddy, Traefik or a CDN — with built-in routing, caching, compression, runtime config and monitoring."
+template: splash
+hero:
+  tagline: Serve your frontend from one <strong>lightweight container</strong> that handles page routing, caching, compression, configuration and monitoring out of the box — so you can stop configuring a general-purpose web server.
+  actions:
+    - text: Get started
+      link: /spaserve/getting-started/
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/llonchj/spaserve
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkButton } from "@astrojs/starlight/components";
+
+<div class="stat-grid">
+  <div class="stat">
+    <span class="stat-value">Tiny</span>
+    <span class="stat-label">about 5 MB container image, no shell or extra dependencies</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">Blazing fast</span>
+    <span class="stat-label">cached requests skip disk reads and compression entirely</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">Smart compression</span>
+    <span class="stat-label">brotli and gzip prepared ahead of time or once in the background</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">Observable</span>
+    <span class="stat-label">traces, metrics and logs for every request, plus built-in health checks</span>
+  </div>
+</div>
+
+<h2 class="section-title">Everything your frontend needs, nothing it doesn't</h2>
+
+<CardGrid>
+  <Card title="Routing that just works" icon="rocket">
+    Refreshing a page or opening a deep link always loads your app, while
+    missing files return a real "not found" instead of the page by mistake.
+  </Card>
+  <Card title="Fast by design" icon="lightning">
+    Every file is read once and kept in memory, so repeat visitors are served
+    instantly without touching the disk or wasting CPU.
+  </Card>
+  <Card title="Configure at launch" icon="setting">
+    Set API URLs and other values with simple environment variables. Change
+    environments without rebuilding your frontend.
+  </Card>
+  <Card title="Ready for operations" icon="approve-check">
+    Health checks, readiness probes, metrics, and full request tracing are
+    included, so your monitoring and deployment tools work from day one.
+  </Card>
+  <Card title="Safe by default" icon="padlock">
+    Attempts to reach files outside your site, hidden files, and unsafe
+    shortcuts are blocked before anything is opened.
+  </Card>
+  <Card title="No shell, no surprises" icon="seti:docker">
+    A minimal container with just the server inside — no operating system
+    shell, package manager or extra libraries to patch and maintain.
+  </Card>
+</CardGrid>
+
+<h2 class="section-title">A dedicated SPA server for your stack</h2>
+
+<p class="section-lead">{"spaserve isn't a replacement for your reverse proxy or CDN — it's a focused single-page server to use behind nginx, Caddy, Traefik or a CDN (or on its own for simple deployments). Let your proxy handle TLS and global traffic while spaserve serves SPA routes, assets, runtime config and monitoring."}</p>
+
+| Task | **spaserve** | **Hand-configured nginx / Caddy** |
+| --- | --- | --- |
+| Setup | One container, no config file | Config file plus routing rules |
+| SPA routes | Built in: client routes load your app | Requires `try_files` rules |
+| Missing files | Real `404` for missing assets by default | Easy to misconfigure and mask errors |
+| Environment config | Runtime templates in the image | Needs extra scripting or rebuilds |
+| Monitoring | Health checks, metrics and tracing included | Separate modules or exporters |
+| Footprint | About 5 MB, no shell | Full web server with a larger surface |
+
+<p class="quick-links">
+  <LinkButton href="/spaserve/integrations/">Integrations guide</LinkButton>
+</p>
+
+<h2 class="section-title">One container. Simple setup.</h2>
+
+<div class="showcase-grid">
+  <div class="panel">
+    <p class="panel-label">Drop into your build</p>
+    <pre><code>{"FROM ghcr.io/llonchj/spaserve:latest\nCOPY --from=web /app/build /srv\nENV API_URL=https://api.example.com"}</code></pre>
+  </div>
+  <div class="panel">
+    <p class="panel-label">Per-environment settings</p>
+    <pre><code>{"window.__CONFIG__ = {\n  apiUrl: \"${API_URL:-/api}\",\n};"}</code></pre>
+  </div>
+  <div class="panel">
+    <p class="panel-label">What visitors get</p>
+    <pre><code>{"$ curl -I -H 'Accept-Encoding: br' localhost:8080/config.js\nHTTP/1.1 200 OK\ncontent-encoding: br\ncache-control: no-store\ntrace-id: 4bf92f3577b34da6"}</code></pre>
+  </div>
+</div>
+
+<h2 class="section-title">Try it in 30 seconds</h2>
+
+```sh
+# Run the published container image against your built SPA.
+docker run --rm -p 8080:8080 -p 127.0.0.1:9090:9090 \
+  -v "$PWD/public:/srv:ro" \
+  ghcr.io/llonchj/spaserve:latest
+```
+
+<p class="quick-links">
+  <LinkButton href="/spaserve/getting-started/">Getting started</LinkButton>
+  <LinkButton href="/spaserve/configuration/" variant="secondary">Configuration</LinkButton>
+  <LinkButton href="/spaserve/caching/" variant="secondary">In-memory cache</LinkButton>
+  <LinkButton href="/spaserve/integrations/" variant="secondary">Integrations</LinkButton>
+  <LinkButton href="/spaserve/observability/" variant="secondary">Monitoring</LinkButton>
+</p>
+
+<section class="contribute-band">
+  <div>
+    <h2 class="section-title">Help make spaserve better</h2>
+    <p class="section-lead">Found a bug, have an idea, or spotted a typo in the docs? Issues and pull requests are welcome — every contribution helps.</p>
+  </div>
+  <div class="cta-actions">
+    <LinkButton href="/spaserve/contributing/" variant="secondary" size="large">Contributing guide</LinkButton>
+    <LinkButton href="https://github.com/llonchj/spaserve/issues" variant="secondary" size="large">Open an issue</LinkButton>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Serve your frontend with a focused server.</h2>
+    <p>Pair spaserve with your proxy or CDN — or use it on its own — to get SPA routing, caching and monitoring out of the box.</p>
+  </div>
+  <div class="cta-actions">
+    <LinkButton href="/spaserve/getting-started/" size="large">Get started</LinkButton>
+    <LinkButton href="https://github.com/llonchj/spaserve" variant="secondary" size="large">Star on GitHub</LinkButton>
+  </div>
+</section>

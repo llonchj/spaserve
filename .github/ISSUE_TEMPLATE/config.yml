@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://llonchj.github.io/spaserve/
+    about: Read the guides for setup, configuration, caching, Docker and monitoring.
+  - name: Report a security vulnerability
+    url: https://github.com/llonchj/spaserve/security/advisories/new
+    about: Please report security issues privately through GitHub security advisories.

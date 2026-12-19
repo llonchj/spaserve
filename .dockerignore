@@ -1,0 +1,7 @@
+target
+.git
+.github
+examples
+site
+*.log
+.DS_Store

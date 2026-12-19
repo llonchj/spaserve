@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1.7
+
+FROM rust:1-alpine AS builder
+RUN apk add --no-cache build-base cmake perl ca-certificates
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build --release --locked
+
+FROM scratch
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=builder /src/target/release/spaserve /spaserve
+USER 65532:65532
+EXPOSE 8080 9090
+ENV SPASERVE_ROOT=/srv \
+    SPASERVE_ADDR=0.0.0.0:8080 \
+    SPASERVE_ADMIN_ADDR=0.0.0.0:9090
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["/spaserve"]

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="spaserve example single-page application" />
+    <title>spaserve example</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050810;
+        --panel: rgba(13, 20, 36, 0.82);
+        --border: rgba(148, 163, 184, 0.18);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #22d3ee;
+        --accent-2: #818cf8;
+        --ok: #34d399;
+        --gradient: linear-gradient(100deg, #22d3ee, #818cf8 50%, #f472b6);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(48rem 28rem at 85% -10%, rgba(34, 211, 238, 0.16), transparent 65%),
+          radial-gradient(40rem 26rem at 0% 20%, rgba(129, 140, 248, 0.16), transparent 65%),
+          var(--bg);
+        line-height: 1.6;
+      }
+      main {
+        width: min(56rem, 100% - 2.5rem);
+        margin: 0 auto;
+        padding: 3.5rem 0 4rem;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 1rem;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.08);
+        color: #67e8f9;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--ok);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 3.8rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        margin: 1rem 0 0;
+        max-width: 44rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: 1rem;
+        margin-top: 2.25rem;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--panel);
+        padding: 1.25rem;
+        backdrop-filter: blur(8px);
+      }
+      .card h2 {
+        margin: 0 0 0.6rem;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .path {
+        display: inline-block;
+        margin-top: 0.75rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        background: rgba(34, 211, 238, 0.1);
+        color: #67e8f9;
+        font-size: 0.85rem;
+        word-break: break-all;
+      }
+      .config {
+        margin-top: 2rem;
+      }
+      .config-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+      .config-header h2 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      pre {
+        margin: 0;
+        padding: 1rem 1.1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(6, 9, 19, 0.85);
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        line-height: 1.65;
+        overflow-x: auto;
+      }
+      button {
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      button:hover {
+        border-color: rgba(34, 211, 238, 0.55);
+        color: var(--ok);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.65rem 1.15rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .links a:hover {
+        transform: translateY(-2px);
+        border-color: rgba(34, 211, 238, 0.55);
+      }
+      .links a.primary {
+        border-color: transparent;
+        color: #04121a;
+        background: var(--gradient);
+      }
+      .hint {
+        margin-top: 2rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .hint code {
+        color: #67e8f9;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--border);
+        background: rgba(5, 8, 16, 0.78);
+        backdrop-filter: blur(14px);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: min(56rem, 100% - 2.5rem);
+        margin: 0 auto;
+        padding: 0.85rem 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-mark {
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: 6px;
+        background: var(--gradient);
+      }
+      .header-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .header-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+      .header-links svg {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        fill: currentColor;
+      }
+      .header-links a:hover {
+        color: var(--text);
+        background: rgba(148, 163, 184, 0.12);
+      }
+      .header-links a.primary {
+        color: #04121a;
+        background: var(--gradient);
+      }
+    </style>
+    <script src="/config.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          spaserve
+        </a>
+        <nav class="header-links" aria-label="Primary">
+          <a class="primary" href="https://llonchj.github.io/spaserve/" target="_blank" rel="noopener">Website</a>
+          <a href="https://llonchj.github.io/spaserve/getting-started/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Zm2.5-1a1 1 0 0 0-1 1V19a4 4 0 0 1 1-.13H18v-15.4H6.5ZM7 6h9v1.5H7V6Zm0 3h9v1.5H7V9Z"/></svg>
+            Docs
+          </a>
+          <a href="https://github.com/llonchj/spaserve" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow"><span class="dot"></span> Served by spaserve</p>
+      <h1>Your SPA is live.</h1>
+      <p class="lead">
+        This example page demonstrates SPA fallback, runtime configuration and
+        zero-config static hosting with spaserve.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <h2>Current page</h2>
+          <p>You are on:</p>
+          <span class="path" id="current-path">/</span>
+        </article>
+        <article class="card">
+          <h2>SPA fallback</h2>
+          <p>
+            Any client route loads this same page, while missing files return a
+            real 404.
+          </p>
+          <span class="path">/dashboard/settings</span>
+        </article>
+        <article class="card">
+          <h2>API endpoint</h2>
+          <p>Injected at container start from <code>API_URL</code>:</p>
+          <span class="path" id="api-url">/api</span>
+        </article>
+      </div>
+
+      <section class="card config" aria-labelledby="config-title">
+        <div class="config-header">
+          <h2 id="config-title">Runtime config</h2>
+          <button type="button" id="copy-config">Copy JSON</button>
+        </div>
+        <pre><code id="config-json">{}</code></pre>
+      </section>
+
+      <div class="links">
+        <a class="primary" href="/dashboard/settings">Test a client route</a>
+        <a href="/assets/missing.js">Test a missing asset</a>
+        <a id="admin-live" href="/live" target="_blank" rel="noopener">Admin: /live</a>
+        <a id="admin-metrics" href="/metrics" target="_blank" rel="noopener">Admin: /metrics</a>
+      </div>
+
+      <p class="hint">
+        Change configuration with container environment variables, e.g.
+        <code>docker run -e API_URL=https://api.example.com ...</code>. Admin
+        endpoints listen on port <code>9090</code> of the same host.
+      </p>
+    </main>
+
+    <script>
+      (() => {
+        const config = window.__CONFIG__ || {};
+        const apiUrl = config.apiUrl || "/api";
+        const path = location.pathname + location.search + location.hash;
+
+        const adminHost = location.hostname || "localhost";
+        document.getElementById("admin-live").href = `http://${adminHost}:9090/live`;
+        document.getElementById("admin-metrics").href = `http://${adminHost}:9090/metrics`;
+
+        document.getElementById("current-path").textContent = path;
+        document.getElementById("api-url").textContent = apiUrl;
+        document.getElementById("config-json").textContent = JSON.stringify(
+          config,
+          null,
+          2
+        );
+
+        const button = document.getElementById("copy-config");
+        let timer;
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(JSON.stringify(config, null, 2));
+            button.textContent = "Copied!";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            button.textContent = "Copy JSON";
+          }, 1500);
+        });
+      })();
+    </script>
+  </body>
+</html>

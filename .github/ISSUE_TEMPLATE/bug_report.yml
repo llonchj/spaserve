@@ -1,0 +1,57 @@
+name: Bug report
+description: Report something that is broken or behaving unexpectedly.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include enough detail for us to reproduce it.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: When I request ... I expected ... but got ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or commands that trigger the issue.
+      placeholder: |
+        1. Run `docker run ...`
+        2. Request ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: spaserve version
+      description: Release tag, container image tag, or commit SHA.
+      placeholder: v0.1.0 / latest / abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How are you running spaserve?
+      options:
+        - Docker container
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, browser/client, reverse proxy or CDN if relevant.
+      placeholder: Linux amd64, Docker 27, Chrome 130, Cloudflare in front
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Server logs, response headers, or error messages. Remove secrets first.
+      render: shell

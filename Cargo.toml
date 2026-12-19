@@ -1,0 +1,42 @@
+[package]
+name = "spaserve"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Minimal static SPA server with runtime env templating, dev watch, OpenTelemetry and graceful shutdown"
+license = "MIT"
+readme = "README.md"
+keywords = ["spa", "static", "server", "opentelemetry", "docker"]
+categories = ["web-programming::http-server", "command-line-utilities"]
+
+[[bin]]
+name = "spaserve"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+brotli = "9"
+bytes = "1"
+clap = { version = "4.5", features = ["derive", "env"] }
+flate2 = "1"
+httpdate = "1"
+mime_guess = "2"
+notify = "8"
+opentelemetry = "0.33"
+opentelemetry-appender-tracing = "0.33"
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["http-proto", "reqwest-blocking-client", "reqwest-rustls", "trace", "metrics", "logs"] }
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio", "trace", "metrics", "logs"] }
+percent-encoding = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "signal", "sync", "time"] }
+tower-http = { version = "0.6", features = ["compression-gzip", "compression-br"] }
+tracing = "0.1"
+tracing-opentelemetry = "0.34"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
