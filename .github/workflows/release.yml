@@ -49,7 +49,7 @@ jobs:
           touch "/tmp/digests/${digest#sha256:}"
       - uses: actions/upload-artifact@v7
         with:
-          name: digest-${{ matrix.platform }}
+          name: digest-${{ matrix.cache_scope }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
