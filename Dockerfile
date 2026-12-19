@@ -10,7 +10,11 @@ RUN mkdir src \
     && cargo build --release --locked \
     && rm -rf src
 COPY src ./src
-RUN cargo build --release --locked
+# Touch the entry point so Cargo always rebuilds the real binary instead of
+# reusing the dummy binary from the dependency cache layer (source mtimes may
+# be older than the cached dummy build).
+RUN touch src/main.rs \
+    && cargo build --release --locked
 
 FROM scratch
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
